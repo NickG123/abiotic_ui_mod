@@ -30,17 +30,17 @@ All paths below are inside the game's folder (in Steam: right-click the game > M
    [v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) and extract it into
    `AbioticFactor/Binaries/Win64/`. `dwmapi.dll` and the `ue4ss` folder should now be next to
    `AbioticFactor-Win64-Shipping.exe`.
-2. **Add UE4SS's settings for this game.** Copy the two `.ini` files from `ue4ss/CustomGameConfigs/Abiotic Factor/` into
-   `ue4ss/`.
-3. **Fix a crash in those settings.** In the copied `ue4ss/VTableLayout.ini`, delete these five sections, each from its
-   `[Name]` line up to the next one: `[FField]`, `[FProperty]`, `[FNumericProperty]`, `[FObjectPropertyBase]` and
-   `[FMulticastDelegateProperty]`. With UE4SS v4.0.0, the game crashes if they are left in.
-4. **Add the mod.** Copy `mod/CraftableFilter` from this repository into `ue4ss/Mods/`.
-5. **Linux only:** in Steam, set the game's launch options to:
+2. **Add the mod.** Download this repository (Code > Download ZIP) and copy from it:
+   - the `mod/CraftableFilter` folder into `ue4ss/Mods/`
+   - `VTableLayout.ini` and `MemberVariableLayout.ini` from `ue4ss-config` into `ue4ss/`
+3. **Linux only:** in Steam, set the game's launch options to:
 
    ```
    WINEDLLOVERRIDES="dwmapi=n,b" %command%
    ```
+
+The two `.ini` files are UE4SS's own settings for Abiotic Factor, minus five sections that crash the game with UE4SS
+v4.0.0. Use these rather than the ones in UE4SS's `CustomGameConfigs` folder.
 
 Start the game. The mod is running if `ue4ss/UE4SS.log` contains `[CraftableFilter] ready`.
 
@@ -51,3 +51,7 @@ folder, and clear the launch options.
 
 Abiotic Factor 1.6.0.33428 and UE4SS v4.0.0, on Linux with Proton Experimental, in a world hosted by the player. Windows
 and joining someone else's world haven't been tested yet. A game update can break the mod until it is adjusted.
+
+## License
+
+[MIT](LICENSE). The files in `ue4ss-config` come from UE4SS and are under [its own MIT license](ue4ss-config/LICENSE).
