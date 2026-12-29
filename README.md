@@ -26,7 +26,7 @@ The mod only changes your own screen, not the world or your save.
 The mod needs [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), which loads Lua mods into the game. Close the game first.
 All paths below are inside the game's folder (in Steam: right-click the game > Manage > Browse local files).
 
-1. **Install UE4SS.** Download `zDEV-UE4SS_v4.0.0.zip` from the
+1. **Install UE4SS.** Download `UE4SS_v4.0.0.zip` (not the `zDEV` one, which opens debugging windows) from the
    [v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) and extract it into
    `AbioticFactor/Binaries/Win64/`. `dwmapi.dll` and the `ue4ss` folder should now be next to
    `AbioticFactor-Win64-Shipping.exe`.
@@ -40,7 +40,10 @@ All paths below are inside the game's folder (in Steam: right-click the game > M
    ```
 
 The two `.ini` files are UE4SS's own settings for Abiotic Factor, minus five sections that crash the game with UE4SS
-v4.0.0. Use these rather than the ones in UE4SS's `CustomGameConfigs` folder.
+v4.0.0. Use these rather than the ones UE4SS provides.
+
+UE4SS comes with a few mods of its own, some of them switched on, such as the ones that enable the game's console and
+cheat manager. This mod doesn't need them. To switch one off, change its `1` to `0` in `ue4ss/Mods/mods.txt`.
 
 Start the game. The mod is running if `ue4ss/UE4SS.log` contains `[CraftableFilter] ready`.
 
