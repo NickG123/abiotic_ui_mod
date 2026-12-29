@@ -32,7 +32,9 @@ All paths below are inside the game's folder (in Steam: right-click the game > M
    `AbioticFactor-Win64-Shipping.exe`.
 2. **Add the mod.** Download this repository (Code > Download ZIP) and copy from it:
    - the `mod/CraftableFilter` folder into `ue4ss/Mods/`
-   - `VTableLayout.ini` and `MemberVariableLayout.ini` from `ue4ss-config` into `ue4ss/`
+   - everything inside `ue4ss-config` into `ue4ss/`, replacing the files that are already there
+
+   If you already use other UE4SS mods, keep your own `ue4ss/Mods/mods.txt`, because replacing it can switch them off.
 3. **Linux only:** in Steam, set the game's launch options to:
 
    ```
@@ -42,8 +44,9 @@ All paths below are inside the game's folder (in Steam: right-click the game > M
 The two `.ini` files are UE4SS's own settings for Abiotic Factor, minus five sections that crash the game with UE4SS
 v4.0.0. Use these rather than the ones UE4SS provides.
 
-UE4SS comes with a few mods of its own, some of them switched on, such as the ones that enable the game's console and
-cheat manager. This mod doesn't need them. To switch one off, change its `1` to `0` in `ue4ss/Mods/mods.txt`.
+The `mods.txt` file switches off the mods that come with UE4SS, such as the ones that enable the game's console and cheat
+manager. Only UE4SS's own keyboard shortcuts (`Keybinds`) stay on. This mod doesn't need the others. To switch one back
+on, change its `0` to `1` in `ue4ss/Mods/mods.txt`.
 
 Start the game. The mod is running if `ue4ss/UE4SS.log` contains `[CraftableFilter] ready`.
 
